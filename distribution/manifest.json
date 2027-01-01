@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "version": 25,
+  "files": {
+    "art-preload.js": "749e0a3441130f26b15d5864fab1faa0bec79789b5718bd0f153cedc8354851e",
+    "controller.html": "61e4007b8aa96938e6bb1a4e8c65cfa0194d24d278ec96322acd33d70e075af2",
+    "fanart.html": "bb1a5ff7814176175b0866a4bfc98db0594edcffc7d7cfdb00355b35c6fa026b",
+    "index.html": "f66105b6297480bb47e1f68a9b45ea3e2719cdbbca419c8ee2546b83e194fe60",
+    "local-art.js": "9af4c527f4f54b4d3afa6716ff483c3799d21e9150e958146ba121215d71b8cd",
+    "main.js": "67c68606263105f7cac0dddee70dfa082775c3aa602b5194836fb049458fd963",
+    "media-preload.js": "4234ae4018b0b08e5dd1839eeb50cf93d880a4d825b80a150e48d922b347d809",
+    "media.html": "9736cf5553be6f93ccbfb45f4a813b3f7b4097e5bbdb4f964658f0de792c1d5d",
+    "preload.js": "91ade70fe5401618ccb8b337ef0b4414d3733e9d4dae801e10ce337163da7980"
+  }
+}
