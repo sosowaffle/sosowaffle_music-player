@@ -1,0 +1,22 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sosowaffle · 팬아트</title>
+<style>
+:root{--bg:#252228;--ink:#ffffff;--panel:color-mix(in srgb,var(--bg),var(--ink) 9%);--line:color-mix(in srgb,var(--bg),var(--ink) 28%)}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:13px "Malgun Gothic",sans-serif;height:100vh;overflow:hidden;display:flex;flex-direction:column}#art{display:block;flex:1;min-height:0;width:100%;object-fit:contain;image-rendering:pixelated}button,select{font:inherit;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:inherit;padding:8px;cursor:pointer}select option{color:var(--ink);background:var(--bg)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #eac47b}#gear{position:absolute;top:7px;right:7px;padding:0;height:33px;width:33px;background:#262228cc;font-size:19px;z-index:2;color:white}#gear[aria-expanded=true]{background:#eac47b;color:#252228}#panel{padding:8px;display:grid;gap:7px;max-height:65vh;overflow:auto;background:var(--panel);border-top:1px solid var(--line);flex:none}#panel[hidden]{display:none}.row{display:flex;gap:5px;align-items:center}.row button{flex:1;min-width:0}#song{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}#vol{flex:1;min-width:0;accent-color:#eac47b}#mode,#layout{flex:1;min-width:0}#num{width:36px;text-align:right}#play{background:#eac47b;color:#252228;font-weight:bold}
+</style>
+<img id="art" alt="소소와플 팬아트"><button id="gear" aria-label="조작 메뉴" aria-expanded="false" title="조작 메뉴">⚙</button>
+<section id="panel" hidden><div id="song">소소와플 음악 플레이어</div>
+<div class="row"><button id="prevArt">이전 그림</button><button id="nextArt">다음 그림</button></div>
+<div class="row"><button id="prev">이전 곡</button><button id="play">재생</button><button id="next">다음 곡</button></div>
+<div class="row"><label for="vol">음량</label><input id="vol" type="range" min="0" max="100" value="75"><span id="num">75%</span></div>
+<div class="row"><label for="layout">화면 배치</label><select id="layout"><option value="art">팬아트만</option><option value="together">위아래 보기</option><option value="split">좌우모드</option></select></div>
+<div class="row"><label for="mode">움직임</label><select id="mode"><option value="idle">기본 모드</option><option value="beat">비트 반응</option></select></div>
+<div class="row"><button id="show">플레이어 열기</button><button id="close">PiP 종료</button></div></section>
+<script>
+const $=id=>document.getElementById(id);const api=window.artPip;
+$('gear').onclick=()=>{const open=$('panel').hidden;$('panel').hidden=!open;$('gear').setAttribute('aria-expanded',String(open))};
+for(const id of ['prevArt','nextArt','prev','next','play','show','close'])$(id).onclick=()=>api.command(id);
+$('vol').oninput=e=>{const v=Number(e.target.value);$('num').textContent=v+'%';api.command('volume',v)};
+$('mode').onchange=e=>api.command('motion',e.target.value);
+$('layout').onchange=e=>{const value=e.target.value;api.command('layout',value)};
+api.onFrame(frame=>{$('art').src=frame});
+api.onState(state=>{if(state.bg)document.documentElement.style.setProperty('--bg',state.bg);if(state.ink)document.documentElement.style.setProperty('--ink',state.ink);$('song').textContent=state.title;$('play').textContent=state.playing?'일시정지':'재생';$('vol').value=state.volume;$('num').textContent=state.volume+'%';$('mode').value=state.motion;$('layout').value=['split','triple'].includes(state.layout)?'split':'art'});
+</script></html>
